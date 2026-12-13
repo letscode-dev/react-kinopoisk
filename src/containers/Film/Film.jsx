@@ -11,7 +11,11 @@ import {
 
 import { get as apiGetFilms } from '../../api/actions/films'
 import { useFavorites } from '../../context/FavoritesProvider'
-import { checkFilmPoster, getFilmName } from '../../utils/films/films'
+import {
+  checkFilmPoster,
+  getFilmName,
+  getFilmTitle,
+} from '../../utils/films/films'
 
 import styles from './styles.module.css'
 
@@ -107,9 +111,7 @@ const Film = () => {
 
   return (
     <div className="section">
-      <h1 className="h1">
-        {getFilmName(data)} ({data.year})
-      </h1>
+      <h1 className="h1">{getFilmTitle(getFilmName(data), data.year)}</h1>
       <div className={styles.wrapper}>
         <img
           src={checkFilmPoster(data.posterUrl)}

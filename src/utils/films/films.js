@@ -14,3 +14,7 @@ export const checkFilmPoster = (url) => {
 // а фильм и список фильмов (API v2.2) — в nameOriginal (nameEn там часто null)
 export const getFilmName = (film) =>
   film.nameRu || film.nameEn || film.nameOriginal || 'Без названия'
+
+// Года может не быть: API отдаёт null, а поиск (v2.1) — строку "null". Тогда показываем только название
+export const getFilmTitle = (name, year) =>
+  year && year !== 'null' ? `${name} (${year})` : name

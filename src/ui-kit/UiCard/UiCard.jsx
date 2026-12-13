@@ -1,4 +1,4 @@
-import { checkFilmPoster } from '../../utils/films/films'
+import { checkFilmPoster, getFilmTitle } from '../../utils/films/films'
 
 import styles from './styles.module.css'
 
@@ -12,7 +12,7 @@ const UiCard = (props) => {
         alt={data.name || 'Poster'}
         className={styles.img}
       />
-      <div className={styles.name}>{`${data.name} (${data.year})`}</div>
+      <div className={styles.name}>{getFilmTitle(data.name, data.year)}</div>
     </div>
   )
 }

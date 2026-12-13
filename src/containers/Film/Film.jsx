@@ -74,7 +74,7 @@ const ButtonsElement = (props) => {
         <Button
           variant="default"
           onClick={onFavoritesAddClick}
-          leftSection={<CheckCircleIcon weight="fill" />}
+          leftSection={<CheckCircleIcon weight="duotone" color="green" />}
         >
           Добавить в избранное
         </Button>

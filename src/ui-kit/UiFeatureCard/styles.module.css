@@ -1,0 +1,31 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* Карточки в одном ряду сетки одной высоты */
+  height: 100%;
+  padding: var(--spacing-medium);
+  border-radius: var(--border-radius-medium);
+  background-color: #fff;
+  box-shadow: 0 6px 18px #0f172a14;
+}
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 24px;
+  /* Цвета основного цвета темы Mantine, как у кнопок и индикатора */
+  background-color: var(--mantine-primary-color-light);
+  color: var(--mantine-primary-color-filled);
+}
+.title {
+  margin: 0;
+  font-size: 18px;
+}
+.text {
+  margin: 0;
+  color: var(--mantine-color-gray-7);
+}

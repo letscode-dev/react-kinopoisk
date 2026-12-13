@@ -15,7 +15,7 @@ const params = {
   genres: 11,
   order: 'RATING',
   type: 'FILM',
-  yearFrom: '2020',
+  yearFrom: '2026',
 }
 
 const FilmsList = () => {

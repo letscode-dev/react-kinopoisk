@@ -1,36 +1,59 @@
+import {
+  FilmStripIcon,
+  HeartIcon,
+  InfoIcon,
+  MagnifyingGlassIcon,
+} from '@phosphor-icons/react'
+
+import UiFeatureCard from '../../ui-kit/UiFeatureCard'
+
+import styles from './styles.module.css'
+
+const features = [
+  {
+    icon: FilmStripIcon,
+    title: 'Список фильмов',
+    text: 'Просматривайте популярные фильмы с высокими рейтингами',
+  },
+  {
+    icon: MagnifyingGlassIcon,
+    title: 'Поиск фильмов',
+    text: 'Найдите интересующий вас фильм по названию',
+  },
+  {
+    icon: HeartIcon,
+    title: 'Избранное',
+    text: 'Сохраняйте понравившиеся фильмы для быстрого доступа',
+  },
+  {
+    icon: InfoIcon,
+    title: 'Детальная информация',
+    text: 'Узнавайте подробности о каждом фильме',
+  },
+]
+
 const Home = () => {
   return (
     <div className="section">
       <title>Kinopoisk App</title>
-      <h1 className="h1">Приложение для сервиса Кинопоиск</h1>
-      <p>
-        Добро пожаловать в приложение для работы с базой данных фильмов
-        Кинопоиска! Здесь вы можете найти информацию о тысячах фильмов, их
-        рейтингах, описаниях и многом другом.
-      </p>
-      <h2 className="h2">Возможности приложения:</h2>
-      <ul>
-        <li>
-          <strong>Список фильмов</strong> — просматривайте популярные фильмы с
-          высокими рейтингами
-        </li>
-        <li>
-          <strong>Поиск фильмов</strong> — найдите интересующий вас фильм по
-          названию
-        </li>
-        <li>
-          <strong>Избранное</strong> — сохраняйте понравившиеся фильмы для
-          быстрого доступа
-        </li>
-        <li>
-          <strong>Детальная информация</strong> — узнавайте подробности о каждом
-          фильме
-        </li>
+
+      <div className={styles.hero}>
+        <h1 className="h1">Приложение для сервиса Кинопоиск</h1>
+        <p className={styles.lead}>
+          Добро пожаловать в приложение для работы с базой данных фильмов
+          Кинопоиска! Здесь вы можете найти информацию о тысячах фильмов, их
+          рейтингах, описаниях и многом другом.
+        </p>
+      </div>
+
+      <h2 className="h2">Возможности приложения</h2>
+      <ul className={styles.features}>
+        {features.map((feature) => (
+          <li key={feature.title}>
+            <UiFeatureCard {...feature} />
+          </li>
+        ))}
       </ul>
-      <p>
-        Начните с просмотра списка фильмов или воспользуйтесь поиском, чтобы
-        найти что-то конкретное. Приятного просмотра!
-      </p>
     </div>
   )
 }

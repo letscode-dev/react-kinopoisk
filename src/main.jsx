@@ -1,9 +1,8 @@
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router/dom'
-import { Provider } from 'react-redux'
 import { StyledEngineProvider } from '@mui/material/styles'
 
-import { store } from './store/store'
+import FavoritesProvider from './context/FavoritesProvider'
 import { router } from './router'
 
 import '@fontsource/roboto/300.css'
@@ -12,8 +11,8 @@ import './styles/styles.css'
 const root = document.getElementById('root')
 createRoot(root).render(
   <StyledEngineProvider injectFirst>
-    <Provider store={store}>
+    <FavoritesProvider>
       <RouterProvider router={router} />
-    </Provider>
+    </FavoritesProvider>
   </StyledEngineProvider>,
 )

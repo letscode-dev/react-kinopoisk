@@ -8,7 +8,6 @@
 
 ### Ссылки
 
-- https://letscode-dev.github.io/react-kinopoisk/ - Деплой проекта
 - https://github.com/letscode-dev/react-kinopoisk/tree/main - Репозиторий
 
 ---
@@ -42,7 +41,5 @@ npm run lint            # Проверить код с помощью ESLint
 npm run storybook       # Запуск StoryBook в dev-режиме на localhost
 npm run build-storybook # Сборка StoryBook
 
-npm run gh-pages        # Git push из директории "dist" в ветку "gh-pages" на GitHub
 npm run commit          # Git add, commit и push в ветку "main" на GitHub
-npm run deploy          # Сборка приложения и push в ветку "gh-pages"
 ```

@@ -1,14 +1,15 @@
 import cn from 'classnames'
 import { NavLink } from 'react-router'
-import { useSelector } from 'react-redux'
 
 import Badge from '@mui/material/Badge'
 import GraphicEqSharpIcon from '@mui/icons-material/GraphicEqSharp'
 
+import { useFavorites } from '../../context/FavoritesProvider'
+
 import styles from './styles.module.css'
 
 const Header = () => {
-  const favorites = useSelector((state) => state.favorites)
+  const { favorites } = useFavorites()
 
   const setActiveClass = (statuses) => {
     return statuses.isActive ? cn(styles.link, styles.linkActive) : styles.link

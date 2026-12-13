@@ -1,12 +1,12 @@
-import { useSelector } from 'react-redux'
 import { useNavigate } from 'react-router'
 
 import UiCard from '../../ui-kit/UiCard'
+import { useFavorites } from '../../context/FavoritesProvider'
 
 import styles from './styles.module.css'
 
 const Favorites = () => {
-  const favorites = useSelector((state) => state.favorites)
+  const { favorites } = useFavorites()
 
   const navigate = useNavigate()
 

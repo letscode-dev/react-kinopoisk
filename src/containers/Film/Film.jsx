@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router'
-import { useDispatch, useSelector } from 'react-redux'
 
 import Button from '@mui/material/Button'
 import Rating from '@mui/material/Rating'
@@ -11,7 +10,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 
 import { get as apiGetFilms } from '../../api/actions/films'
-import { addToFavorite, removeFromFavorite } from '../../store/favoritesSlice'
+import { useFavorites } from '../../context/FavoritesProvider'
 import { checkFilmPoster } from '../../utils/films/films'
 
 import styles from './styles.module.css'
@@ -20,7 +19,7 @@ const ButtonsElement = (props) => {
   const { data, setData, isFavorites } = props
 
   const navigate = useNavigate()
-  const dispatch = useDispatch()
+  const { addToFavorite, removeFromFavorite } = useFavorites()
 
   const buttonProps = {
     variant: 'outlined',
@@ -34,18 +33,16 @@ const ButtonsElement = (props) => {
   }
 
   const onFavoritesAddClick = () => {
-    dispatch(
-      addToFavorite({
-        id: data.kinopoiskId,
-        name: data.nameRu,
-        poster: data.posterUrl,
-        year: data.year,
-      }),
-    )
+    addToFavorite({
+      id: data.kinopoiskId,
+      name: data.nameRu,
+      poster: data.posterUrl,
+      year: data.year,
+    })
   }
 
   const onFavoritesRemoveClick = () => {
-    dispatch(removeFromFavorite(data.kinopoiskId))
+    removeFromFavorite(data.kinopoiskId)
   }
 
   return (
@@ -93,7 +90,7 @@ const Film = () => {
 
   const params = useParams()
 
-  const favorites = useSelector((state) => state.favorites)
+  const { favorites } = useFavorites()
 
   // .some() — возвращает true или false, как только найдёт первый подходящий элемент (дальше массив не перебирает)
   const isFavorites = favorites.some((el) => el.id === data?.kinopoiskId)
@@ -108,7 +105,7 @@ const Film = () => {
   if (!data) {
     return (
       <div className="section">
-        <div>Загрузка данные о фильме</div>
+        <div>Загрузка данных о фильме</div>
       </div>
     )
   }

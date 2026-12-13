@@ -1,5 +1,3 @@
-import { useNavigate } from 'react-router'
-
 import UiCard from '../../ui-kit/UiCard'
 import { useFavorites } from '../../context/FavoritesProvider'
 
@@ -8,14 +6,9 @@ import styles from './styles.module.css'
 const Favorites = () => {
   const { favorites } = useFavorites()
 
-  const navigate = useNavigate()
-
-  const handleClick = async (id) => {
-    navigate('/film/' + id)
-  }
-
   return (
     <div className="section">
+      <title>Избранное</title>
       <h1 className="h1">Избранное</h1>
 
       <div className={styles.wrapper}>
@@ -29,7 +22,7 @@ const Favorites = () => {
                 name: item.name,
                 year: item.year,
               }}
-              onClick={handleClick}
+              href={'/film/' + item.id}
             />
           ))
         ) : (

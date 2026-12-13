@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router'
 
 import { Alert, TextInput } from '@mantine/core'
 import { WarningIcon } from '@phosphor-icons/react'
@@ -14,8 +13,6 @@ const SearchFilms = () => {
   const [data, setData] = useState([])
   const [value, setValue] = useState('')
 
-  const navigate = useNavigate()
-
   useEffect(() => {
     ;(async () => {
       const params = {
@@ -28,12 +25,9 @@ const SearchFilms = () => {
 
   const onChange = (e) => setValue(e.target.value)
 
-  const handleClick = async (id) => {
-    navigate('/film/' + id)
-  }
-
   return (
     <div className="section">
+      <title>Поиск фильма</title>
       <h1 className="h1">Поиск фильма</h1>
 
       <TextInput
@@ -55,7 +49,7 @@ const SearchFilms = () => {
                 name: getFilmName(item),
                 year: item.year,
               }}
-              onClick={handleClick}
+              href={'/film/' + item.filmId}
             />
           ))
         ) : value !== '' ? (

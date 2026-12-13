@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router'
 
 import { getList as apiGetListFilms } from '../../api/actions/films'
 import UiCard from '../../ui-kit/UiCard'
@@ -18,8 +17,6 @@ const params = {
 const FilmsList = () => {
   const [data, setData] = useState([])
 
-  const navigate = useNavigate()
-
   useEffect(() => {
     ;(async () => {
       const data = await apiGetListFilms(params)
@@ -27,12 +24,9 @@ const FilmsList = () => {
     })()
   }, [])
 
-  const handleClick = async (id) => {
-    navigate('/film/' + id)
-  }
-
   return (
     <div className="section">
+      <title>Список фильмов</title>
       <h1 className="h1">Список новых фильмов</h1>
       <div className={styles.wrapper}>
         {data.length !== 0 &&
@@ -45,7 +39,7 @@ const FilmsList = () => {
                 name: getFilmName(item),
                 year: item.year,
               }}
-              onClick={handleClick}
+              href={'/film/' + item.kinopoiskId}
             />
           ))}
       </div>

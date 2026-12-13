@@ -1,8 +1,4 @@
-import { fn } from 'storybook/test'
-
 import UiCard from '../ui-kit/UiCard'
-
-import '../styles/styles.css'
 
 const data = {
   id: 5003510,
@@ -17,7 +13,7 @@ const meta = {
   argTypes: {},
   args: {
     data,
-    onClick: fn(),
+    href: '/film/' + data.id,
   },
 }
 

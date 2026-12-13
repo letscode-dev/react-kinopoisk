@@ -104,14 +104,19 @@ const Film = () => {
   if (!data) {
     return (
       <div className="section">
+        <title>Загрузка…</title>
         <div>Загрузка данных о фильме</div>
       </div>
     )
   }
 
+  const title = getFilmTitle(getFilmName(data), data.year)
+
   return (
     <div className="section">
-      <h1 className="h1">{getFilmTitle(getFilmName(data), data.year)}</h1>
+      {/* React 19 сам переносит <title> в <head> документа */}
+      <title>{title}</title>
+      <h1 className="h1">{title}</h1>
       <div className={styles.wrapper}>
         <img
           src={checkFilmPoster(data.posterUrl)}

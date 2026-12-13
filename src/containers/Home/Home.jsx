@@ -1,6 +1,7 @@
 const Home = () => {
   return (
     <div className="section">
+      <title>Kinopoisk App</title>
       <h1 className="h1">Приложение для сервиса Кинопоиск</h1>
       <p>
         Добро пожаловать в приложение для работы с базой данных фильмов

@@ -2,8 +2,6 @@ import { fn } from 'storybook/test'
 
 import UiButton from '../ui-kit/UiButton'
 
-import '../styles/styles.css'
-
 const meta = {
   // Название категории и раздела
   title: 'Ui-Kit/UiButton',

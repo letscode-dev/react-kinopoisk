@@ -1,17 +1,24 @@
+import { MemoryRouter } from 'react-router'
 import { MantineProvider } from '@mantine/core'
 
 import { theme } from '../src/styles/theme'
 
 import '@mantine/core/styles.layer.css'
+// Тот же шрифт и глобальные стили, что и в приложении (src/main.jsx)
+import '@fontsource/roboto/300.css'
+import '../src/styles/styles.css'
 
 /** @type { import('@storybook/react-vite').Preview } */
 const preview = {
-  // Компоненты Mantine работают только внутри MantineProvider
+  // Компоненты Mantine работают только внутри MantineProvider,
+  // а ссылки react-router (например, UiCard) — только внутри роутера
   decorators: [
     (Story) => (
-      <MantineProvider theme={theme}>
-        <Story />
-      </MantineProvider>
+      <MemoryRouter>
+        <MantineProvider theme={theme}>
+          <Story />
+        </MantineProvider>
+      </MemoryRouter>
     ),
   ],
   parameters: {

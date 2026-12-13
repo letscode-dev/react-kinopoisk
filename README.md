@@ -8,7 +8,8 @@
 
 ### Ссылки
 
-- https://github.com/letscode-dev/react-kinopoisk/tree/main - Репозиторий
+- https://course-react-kinopoisk.vercel.app/ - Деплой приложения
+- https://github.com/letscode-dev/react-kinopoisk - GitHub
 
 ---
 
@@ -41,5 +42,6 @@ npm run lint            # Проверить код с помощью ESLint
 npm run storybook       # Запуск StoryBook в dev-режиме на localhost
 npm run build-storybook # Сборка StoryBook
 
-npm run commit          # Git add, commit и push в ветку "main" на GitHub
+npm run commit          # Git add + commit в текущую ветку
+npm run push            # Git add + commit + push изменений на GitHub
 ```

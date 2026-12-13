@@ -27,7 +27,21 @@
   color: #000;
 }
 
-.icon {
-  color: #c4e1ff;
-  font-size: 30px;
+/* Логотип: хлопушка в скруглённом квадрате основного цвета темы Mantine (как значок избранного) */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--mantine-primary-color-filled);
+  color: #fff;
+  font-size: 22px;
+  transition: background-color 0.15s;
+}
+/* При наведении темнее, как кнопки Mantine */
+.logo:hover {
+  background-color: var(--mantine-primary-color-filled-hover);
 }

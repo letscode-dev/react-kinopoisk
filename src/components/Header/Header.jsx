@@ -1,8 +1,8 @@
 import cn from 'classnames'
-import { NavLink } from 'react-router'
+import { Link, NavLink } from 'react-router'
 
 import { Indicator } from '@mantine/core'
-import { WaveformIcon } from '@phosphor-icons/react'
+import { FilmSlateIcon } from '@phosphor-icons/react'
 
 import { useFavorites } from '../../context/FavoritesProvider'
 
@@ -22,11 +22,11 @@ const Header = () => {
         className={cn('container', styles.container)}
         aria-label="Главное меню"
       >
-        {/* Иконка декоративная, скринридеру её зачитывать не нужно */}
-        <WaveformIcon className={styles.icon} aria-hidden="true" />
-        <NavLink to="/" className={setActiveClass}>
-          Домашняя
-        </NavLink>
+        {/* Логотип — ссылка на главную. Link, а не NavLink: подсветка активного пункта ему не нужна.
+            Текста в ссылке нет, поэтому подпись для скринридера задана через aria-label */}
+        <Link to="/" className={styles.logo} aria-label="На главную">
+          <FilmSlateIcon weight="fill" aria-hidden="true" />
+        </Link>
         <NavLink to="/films" className={setActiveClass}>
           Список фильмов
         </NavLink>

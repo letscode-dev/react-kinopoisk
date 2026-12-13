@@ -29,14 +29,13 @@
   gap: 6px;
   margin-top: var(--spacing-medium);
 }
-.button {
-  background-color: #fff;
-  text-transform: none;
-  color: #000;
-}
-
 .ratingWrapper {
   margin-top: var(--spacing-medium);
+}
+/* Пустые звёзды Mantine (gray-3) сливаются с фоном карточки — делаем темнее */
+.ratingStar:not([data-filled]) {
+  fill: var(--mantine-color-gray-5);
+  stroke: var(--mantine-color-gray-5);
 }
 .title {
   margin: 0;

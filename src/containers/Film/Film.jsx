@@ -1,17 +1,17 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router'
 
-import Button from '@mui/material/Button'
-import Rating from '@mui/material/Rating'
-
-import RemoveCircleIcon from '@mui/icons-material/RemoveCircle'
-import OpenInNewIcon from '@mui/icons-material/OpenInNew'
-import ArrowBackIcon from '@mui/icons-material/ArrowBack'
-import CheckCircleIcon from '@mui/icons-material/CheckCircle'
+import { Button, Rating } from '@mantine/core'
+import {
+  ArrowLeftIcon,
+  ArrowSquareOutIcon,
+  CheckCircleIcon,
+  MinusCircleIcon,
+} from '@phosphor-icons/react'
 
 import { get as apiGetFilms } from '../../api/actions/films'
 import { useFavorites } from '../../context/FavoritesProvider'
-import { checkFilmPoster } from '../../utils/films/films'
+import { checkFilmPoster, getFilmName } from '../../utils/films/films'
 
 import styles from './styles.module.css'
 
@@ -21,12 +21,6 @@ const ButtonsElement = (props) => {
   const navigate = useNavigate()
   const { addToFavorite, removeFromFavorite } = useFavorites()
 
-  const buttonProps = {
-    variant: 'outlined',
-    size: 'small',
-    className: styles.button,
-  }
-
   const onClose = () => {
     navigate(-1)
     setData(null)
@@ -35,7 +29,7 @@ const ButtonsElement = (props) => {
   const onFavoritesAddClick = () => {
     addToFavorite({
       id: data.kinopoiskId,
-      name: data.nameRu,
+      name: getFilmName(data),
       poster: data.posterUrl,
       year: data.year,
     })
@@ -48,36 +42,37 @@ const ButtonsElement = (props) => {
   return (
     <div className={styles.buttonsWrapper}>
       <Button
+        variant="default"
         onClick={onClose}
-        startIcon={<ArrowBackIcon sx={{ color: '#0004ff' }} />}
-        {...buttonProps}
+        leftSection={<ArrowLeftIcon />}
       >
         Назад
       </Button>
 
       {isFavorites ? (
         <Button
+          variant="default"
           onClick={onFavoritesRemoveClick}
-          startIcon={<RemoveCircleIcon sx={{ color: '#d84848' }} />}
-          {...buttonProps}
+          leftSection={<MinusCircleIcon weight="duotone" color="red" />}
         >
           Удалить из избранного
         </Button>
       ) : (
         <Button
+          variant="default"
           onClick={onFavoritesAddClick}
-          startIcon={<CheckCircleIcon sx={{ color: '#07b50a' }} />}
-          {...buttonProps}
+          leftSection={<CheckCircleIcon weight="fill" />}
         >
           Добавить в избранное
         </Button>
       )}
 
       <Button
-        startIcon={<OpenInNewIcon sx={{ color: '#0004ff' }} />}
+        variant="default"
+        component="a"
+        leftSection={<ArrowSquareOutIcon />}
         href={data.webUrl}
         target="_blank"
-        {...buttonProps}
       >
         Ссылка на Кинопоиск
       </Button>
@@ -113,7 +108,7 @@ const Film = () => {
   return (
     <div className="section">
       <h1 className="h1">
-        {data.nameRu} ({data.year})
+        {getFilmName(data)} ({data.year})
       </h1>
       <div className={styles.wrapper}>
         <img
@@ -125,15 +120,18 @@ const Film = () => {
           <h3 className={styles.title}>Описание</h3>
           <div>{data.description ? data.description : 'Нет данных'}</div>
 
-          <div className={styles.ratingWrapper}>
-            <h3 className={styles.title}>Рейтинг</h3>
-            <Rating
-              defaultValue={data.ratingKinopoisk}
-              precision={0.5}
-              max={10}
-              readOnly
-            />
-          </div>
+          {data.ratingKinopoisk != null && (
+            <div className={styles.ratingWrapper}>
+              <h3 className={styles.title}>Рейтинг</h3>
+              <Rating
+                value={data.ratingKinopoisk}
+                fractions={2}
+                count={10}
+                readOnly
+                classNames={{ starSymbol: styles.ratingStar }}
+              />
+            </div>
+          )}
 
           <ButtonsElement
             data={data}

@@ -1,8 +1,8 @@
 import cn from 'classnames'
 import { NavLink } from 'react-router'
 
-import Badge from '@mui/material/Badge'
-import GraphicEqSharpIcon from '@mui/icons-material/GraphicEqSharp'
+import { Indicator } from '@mantine/core'
+import { WaveformIcon } from '@phosphor-icons/react'
 
 import { useFavorites } from '../../context/FavoritesProvider'
 
@@ -18,7 +18,7 @@ const Header = () => {
   return (
     <div className={styles.wrapper}>
       <div className={cn('container', styles.container)}>
-        <GraphicEqSharpIcon className={styles.icon} />
+        <WaveformIcon className={styles.icon} />
         <NavLink to="/" className={setActiveClass}>
           Домашняя
         </NavLink>
@@ -29,15 +29,16 @@ const Header = () => {
           Поиск фильма
         </NavLink>
 
-        <Badge
-          badgeContent={favorites.length}
-          color="primary"
-          overlap="circular"
+        <Indicator
+          label={favorites.length}
+          size={18}
+          showZero={false}
+          offset={{ x: 4, y: 4 }}
         >
           <NavLink to="/favorites" className={setActiveClass}>
             Избранное
           </NavLink>
-        </Badge>
+        </Indicator>
       </div>
     </div>
   )

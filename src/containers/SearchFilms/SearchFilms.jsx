@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router'
 
-import Alert from '@mui/material/Alert'
-import TextField from '@mui/material/TextField'
+import { Alert, TextInput } from '@mantine/core'
+import { WarningIcon } from '@phosphor-icons/react'
 
 import { search as apiSearchFilms } from '../../api/actions/films'
 import UiCard from '../../ui-kit/UiCard'
+import { getFilmName } from '../../utils/films/films'
 
 import styles from './styles.module.css'
 
@@ -35,12 +36,11 @@ const SearchFilms = () => {
     <div className="section">
       <h1 className="h1">Поиск фильма</h1>
 
-      <TextField
+      <TextInput
         className={styles.input}
-        label="Введите название фильма"
-        variant="outlined"
+        placeholder="Введите название фильма"
+        aria-label="Название фильма"
         value={value}
-        size="small"
         onChange={onChange}
       />
 
@@ -52,14 +52,14 @@ const SearchFilms = () => {
               data={{
                 id: item.filmId,
                 poster: item.posterUrlPreview,
-                name: item.nameRu,
+                name: getFilmName(item),
                 year: item.year,
               }}
               onClick={handleClick}
             />
           ))
         ) : value !== '' ? (
-          <Alert severity="warning" className={styles.alert}>
+          <Alert icon={<WarningIcon />} className={styles.alert}>
             Не найдено
           </Alert>
         ) : null}

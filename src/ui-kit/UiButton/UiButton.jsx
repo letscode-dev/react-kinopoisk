@@ -1,4 +1,4 @@
-import MUIButton from '@mui/material/Button'
+import { Button } from '@mantine/core'
 
 // interface IProps {
 //   children: React.ReactNode
@@ -7,13 +7,20 @@ import MUIButton from '@mui/material/Button'
 //   onClick: (event: React.SyntheticEvent) => void | null
 // }
 
+// API компонента не зависит от UI-библиотеки: свои названия вариантов переводим в варианты Mantine
+const VARIANTS = {
+  text: 'subtle',
+  outlined: 'outline',
+  contained: 'filled',
+}
+
 const UiButton = (props) => {
-  const { children, variant, onClick, disabled = false } = props
+  const { children, variant = 'text', onClick, disabled = false } = props
 
   return (
-    <MUIButton onClick={onClick} variant={variant} disabled={disabled}>
+    <Button onClick={onClick} variant={VARIANTS[variant]} disabled={disabled}>
       {children}
-    </MUIButton>
+    </Button>
   )
 }
 

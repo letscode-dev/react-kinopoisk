@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 
 import { getList as apiGetListFilms } from '../../api/actions/films'
 import UiCard from '../../ui-kit/UiCard'
+import { getFilmName } from '../../utils/films/films'
 
 import styles from './styles.module.css'
 
@@ -41,7 +42,7 @@ const FilmsList = () => {
               data={{
                 id: item.kinopoiskId,
                 poster: item.posterUrlPreview,
-                name: item.nameRu,
+                name: getFilmName(item),
                 year: item.year,
               }}
               onClick={handleClick}

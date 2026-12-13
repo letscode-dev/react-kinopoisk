@@ -4,12 +4,12 @@ import { checkFilmPoster, getFilmTitle } from '../../utils/films/films'
 
 import styles from './styles.module.css'
 
-// Карточка-ссылка: открывается кликом, а также в новой вкладке (Cmd/Ctrl+клик, средняя кнопка, контекстное меню)
+// Карточка-ссылка (проп to — как у Link из react-router): открывается кликом, а также в новой вкладке (Cmd/Ctrl+клик, средняя кнопка, контекстное меню)
 const UiCard = (props) => {
-  const { data, href } = props
+  const { data, to } = props
 
   return (
-    <Link to={href} className={styles.item}>
+    <Link to={to} className={styles.item}>
       <img
         src={checkFilmPoster(data.poster)}
         alt={data.name || 'Poster'}

@@ -49,7 +49,7 @@ const SearchFilms = () => {
                 name: getFilmName(item),
                 year: item.year,
               }}
-              href={'/film/' + item.filmId}
+              to={'/film/' + item.filmId}
             />
           ))
         ) : value !== '' ? (

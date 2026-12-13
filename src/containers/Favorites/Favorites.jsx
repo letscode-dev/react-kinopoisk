@@ -22,7 +22,7 @@ const Favorites = () => {
                 name: item.name,
                 year: item.year,
               }}
-              href={'/film/' + item.id}
+              to={'/film/' + item.id}
             />
           ))
         ) : (

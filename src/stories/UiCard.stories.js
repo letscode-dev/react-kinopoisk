@@ -13,7 +13,7 @@ const meta = {
   argTypes: {},
   args: {
     data,
-    href: '/film/' + data.id,
+    to: '/film/' + data.id,
   },
 }
 

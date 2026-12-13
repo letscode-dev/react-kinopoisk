@@ -12,7 +12,17 @@ const meta = {
   // Конфигурация Controls (настраивает, как props отображаются в панели Controls Storybook)
   argTypes: {
     variant: {
-      options: ['text', 'outlined', 'contained'],
+      // Варианты Mantine Button
+      options: [
+        'filled',
+        'light',
+        'outline',
+        'transparent',
+        'white',
+        'subtle',
+        'default',
+        'gradient',
+      ],
       control: { type: 'radio' },
     },
     disabled: {
@@ -32,6 +42,6 @@ export default meta
 
 export const Basic = {
   args: {
-    variant: 'contained',
+    variant: 'filled',
   },
 }

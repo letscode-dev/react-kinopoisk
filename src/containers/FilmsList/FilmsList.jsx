@@ -39,7 +39,7 @@ const FilmsList = () => {
                 name: getFilmName(item),
                 year: item.year,
               }}
-              href={'/film/' + item.kinopoiskId}
+              to={'/film/' + item.kinopoiskId}
             />
           ))}
       </div>

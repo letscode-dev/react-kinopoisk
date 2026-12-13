@@ -3,6 +3,6 @@ dist
 build
 coverage
 .vite
-.storybook-static
+storybook-static
 *.min.js
 package-lock.json

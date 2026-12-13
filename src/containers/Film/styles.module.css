@@ -17,12 +17,6 @@
 .content {
   padding: 30px;
 }
-.header {
-  margin: 0;
-  padding: 0;
-  margin-bottom: 10px;
-}
-
 .buttonsWrapper {
   display: flex;
   flex-wrap: wrap;
@@ -37,7 +31,25 @@
   fill: var(--mantine-color-gray-5);
   stroke: var(--mantine-color-gray-5);
 }
+/* Подзаголовки — h2 (после h1 уровень не пропускаем), а размер как у прежнего h3 */
 .title {
   margin: 0;
   margin-bottom: 6px;
+  font-size: 1.17em;
+}
+
+/* На узких экранах постер и описание идут друг под другом: раньше постер фиксированной ширины
+   выталкивал описание и кнопки за край экрана */
+@media (max-width: 768px) {
+  .wrapper {
+    flex-direction: column;
+  }
+  .img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+  .content {
+    padding: 20px;
+  }
 }

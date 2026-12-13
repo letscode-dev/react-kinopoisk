@@ -1,7 +1,5 @@
-import UiCard from '../../ui-kit/UiCard'
+import UiCardList from '../../ui-kit/UiCardList'
 import { useFavorites } from '../../context/FavoritesProvider'
-
-import styles from './styles.module.css'
 
 const Favorites = () => {
   const { favorites } = useFavorites()
@@ -11,24 +9,13 @@ const Favorites = () => {
       <title>Избранное</title>
       <h1 className="h1">Избранное</h1>
 
-      <div className={styles.wrapper}>
-        {favorites.length !== 0 ? (
-          favorites.map((item) => (
-            <UiCard
-              key={item.id}
-              data={{
-                id: item.id,
-                poster: item.poster,
-                name: item.name,
-                year: item.year,
-              }}
-              to={'/film/' + item.id}
-            />
-          ))
-        ) : (
-          <h4>В избранном нет фильмов</h4>
-        )}
-      </div>
+      {favorites.length !== 0 ? (
+        // Избранное уже хранится в виде { id, poster, name, year }
+        <UiCardList items={favorites} />
+      ) : (
+        // Обычный текст, а не заголовок: под ним нет раздела, который он бы озаглавливал
+        <p>В избранном нет фильмов</p>
+      )}
     </div>
   )
 }

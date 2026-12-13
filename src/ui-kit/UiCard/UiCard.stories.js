@@ -1,4 +1,4 @@
-import UiCard from '../ui-kit/UiCard'
+import UiCard from './UiCard'
 
 const data = {
   id: 5003510,

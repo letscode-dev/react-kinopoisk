@@ -1,9 +1,9 @@
 import placeholder from './img/placeholder.svg'
 
+// Заглушка, если постера нет: API отдаёт ссылку на no-poster или вообще не присылает поле
+// (без проверки !url вызов url.lastIndexOf на null/undefined ронял компонент)
 export const checkFilmPoster = (url) => {
-  const pos = url.lastIndexOf('no-poster')
-
-  if (pos !== -1) {
+  if (!url || url.includes('no-poster')) {
     return placeholder
   }
 

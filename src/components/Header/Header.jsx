@@ -15,10 +15,15 @@ const Header = () => {
     return statuses.isActive ? cn(styles.link, styles.linkActive) : styles.link
   }
 
+  // <header> и <nav> вместо div: скринридеры находят шапку и меню как отдельные области страницы
   return (
-    <div className={styles.wrapper}>
-      <div className={cn('container', styles.container)}>
-        <WaveformIcon className={styles.icon} />
+    <header className={styles.wrapper}>
+      <nav
+        className={cn('container', styles.container)}
+        aria-label="Главное меню"
+      >
+        {/* Иконка декоративная, скринридеру её зачитывать не нужно */}
+        <WaveformIcon className={styles.icon} aria-hidden="true" />
         <NavLink to="/" className={setActiveClass}>
           Домашняя
         </NavLink>
@@ -39,8 +44,8 @@ const Header = () => {
             Избранное
           </NavLink>
         </Indicator>
-      </div>
-    </div>
+      </nav>
+    </header>
   )
 }
 

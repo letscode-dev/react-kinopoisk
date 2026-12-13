@@ -1,5 +1,3 @@
-.wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+.alert {
+  max-width: 500px;
 }

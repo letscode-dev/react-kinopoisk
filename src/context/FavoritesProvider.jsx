@@ -13,10 +13,10 @@ const STORAGE_KEY = 'favorites'
 
 const FavoritesContext = createContext(null)
 
-const getInitialFavorites = () => {
-  const persistedFavorites = getLocalStorage(STORAGE_KEY)
-  return Array.isArray(persistedFavorites) ? persistedFavorites : []
-}
+// Всё, что не является массивом (нет значения, битые или чужие данные), считаем пустым списком
+const toFavorites = (value) => (Array.isArray(value) ? value : [])
+
+const getInitialFavorites = () => toFavorites(getLocalStorage(STORAGE_KEY))
 
 const FavoritesProvider = ({ children }) => {
   // Функция в useState вызывается только при первом рендере

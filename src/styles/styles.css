@@ -1,6 +1,7 @@
 :root {
   --spacing-medium: 22px;
   --border-radius-medium: 12px;
+  --container-padding: 16px;
 }
 
 html,
@@ -24,15 +25,17 @@ body {
   box-sizing: border-box;
 }
 
+/* Боковые отступы: на экранах уже 1200px контент больше не прилипает к краям.
+   max-width увеличен на ширину отступов, поэтому на широком экране ширина контента прежняя — 1200px */
 .container {
-  max-width: 1200px;
+  max-width: calc(1200px + 2 * var(--container-padding));
   margin: auto;
+  padding-inline: var(--container-padding);
 }
 .section {
   margin: var(--spacing-medium) 0;
 }
 .h1 {
-  margin: 0;
   margin: var(--spacing-medium) 0;
   font-size: 26px;
 }

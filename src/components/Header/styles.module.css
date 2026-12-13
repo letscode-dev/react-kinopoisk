@@ -1,15 +1,20 @@
 .wrapper {
   background-color: #242424;
 }
+/* На узких экранах пункты меню переносятся на следующую строку, а не уходят за край экрана.
+   На широком экране шапка по-прежнему в одну строку высотой 75px */
 .container {
   display: flex;
-  gap: 15px;
+  flex-wrap: wrap;
+  gap: 8px 15px;
   align-items: center;
-  height: 75px;
+  min-height: 75px;
+  padding-block: 12px;
 }
 
 .link {
   display: block;
+  white-space: nowrap;
   font-size: 14px;
   padding: 8px 15px;
   text-decoration: none;

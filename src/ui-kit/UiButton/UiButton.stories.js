@@ -1,6 +1,6 @@
 import { fn } from 'storybook/test'
 
-import UiButton from '../ui-kit/UiButton'
+import UiButton from './UiButton'
 
 const meta = {
   // Название категории и раздела

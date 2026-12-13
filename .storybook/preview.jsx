@@ -5,7 +5,9 @@ import { theme } from '../src/styles/theme'
 
 import '@mantine/core/styles.layer.css'
 // Тот же шрифт и глобальные стили, что и в приложении (src/main.jsx)
-import '@fontsource/roboto/300.css'
+import '@fontsource/roboto/400.css'
+import '@fontsource/roboto/600.css'
+import '@fontsource/roboto/700.css'
 import '../src/styles/styles.css'
 
 /** @type { import('@storybook/react-vite').Preview } */

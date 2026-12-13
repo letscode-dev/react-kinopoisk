@@ -1,13 +1,29 @@
-export const getLocalStorage = (key) => {
-  const data = localStorage.getItem(key)
+// Все обращения к localStorage обёрнуты в try/catch:
+// - битый JSON в хранилище не должен ронять приложение (раньше падал провайдер в корне и страница оставалась пустой);
+// - сам доступ к localStorage может бросить ошибку, если хранилище отключено в браузере или переполнено.
+// При ошибке чтения возвращается null, а вызывающий код сам решает, какое значение подставить.
 
-  if (data !== null) {
-    return JSON.parse(data)
+export const parseJson = (value) => {
+  try {
+    return JSON.parse(value)
+  } catch {
+    return null
   }
+}
 
-  return {}
+export const getLocalStorage = (key) => {
+  try {
+    return parseJson(localStorage.getItem(key))
+  } catch {
+    return null
+  }
 }
 
 export const setLocalStorage = (key, data) => {
-  localStorage.setItem(key, JSON.stringify(data))
+  try {
+    localStorage.setItem(key, JSON.stringify(data))
+  } catch (error) {
+    // Данные просто не сохранятся между сессиями, приложение продолжит работать
+    console.error('Could not save to localStorage', error)
+  }
 }

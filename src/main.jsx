@@ -8,7 +8,11 @@ import { theme } from './styles/theme'
 
 // Стили Mantine лежат в слое @layer mantine, поэтому стили проекта всегда их перекрывают
 import '@mantine/core/styles.layer.css'
-import '@fontsource/roboto/300.css'
+// Начертания, которые реально используются: 400 — обычный текст, 600 — кнопки Mantine и подписи карточек,
+// 700 — заголовки. Без нужного файла браузер подставляет ближайший и рисует жирность искусственно
+import '@fontsource/roboto/400.css'
+import '@fontsource/roboto/600.css'
+import '@fontsource/roboto/700.css'
 import './styles/styles.css'
 
 const root = document.getElementById('root')

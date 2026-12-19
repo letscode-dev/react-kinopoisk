@@ -47,12 +47,11 @@ h6 {
 .section {
   margin: var(--spacing-medium) 0;
 }
-/* Заголовок страницы: одинаковый отступ сверху (от шапки) и снизу (до содержимого страницы) */
 .h1 {
   margin: 26px 0;
   font-size: 26px;
 }
 .h2 {
-  margin: 15px 0;
+  margin: 26px 0;
   font-size: 22px;
 }

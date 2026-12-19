@@ -13,8 +13,13 @@ const STORAGE_KEY = 'favorites'
 
 const FavoritesContext = createContext(null)
 
-// Всё, что не является массивом (нет значения, битые или чужие данные), считаем пустым списком
-const toFavorites = (value) => (Array.isArray(value) ? value : [])
+// Всё, что не является массивом (нет значения, битые или чужие данные), считаем пустым списком.
+// Из массива берём только объекты с id: элемент null или строка ронял страницы фильма и избранного на el.id
+const isFavorite = (el) =>
+  el !== null && typeof el === 'object' && el.id != null
+
+const toFavorites = (value) =>
+  Array.isArray(value) ? value.filter(isFavorite) : []
 
 const getInitialFavorites = () => toFavorites(getLocalStorage(STORAGE_KEY))
 

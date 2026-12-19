@@ -64,8 +64,13 @@ const SearchFilms = () => {
 
   const onChange = (e) => {
     const value = e.target.value
-    // replace: не создаём запись в истории браузера на каждую букву
-    setSearchParams(value ? { q: value } : {}, { replace: true })
+    // replace: не создаём запись в истории браузера на каждую букву.
+    // flushSync: роутер по умолчанию обновляет адрес в startTransition, и управляемое поле
+    // получало новое значение с опозданием — курсор прыгал в конец, при быстром наборе терялись буквы
+    setSearchParams(value ? { q: value } : {}, {
+      replace: true,
+      flushSync: true,
+    })
   }
 
   return (
